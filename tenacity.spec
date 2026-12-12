@@ -18,6 +18,9 @@ Source100:	%{name}.rpmlintrc
 Patch0:	tenacity-1.3.5-workaround-porttimer-library-not-found.patch
 Patch1:	tenacity-1.3.5-fix-rpath.patch
 Patch2:	tenacity-1.3.5-fix-missing-include.patch
+# libnyquist followed BUILD_SHARED_LIBS, so the executable needed libnyquist.so.
+# There is no system nyquist package. Link the bundled copy statically.
+Patch3:	tenacity-1.3.5-static-nyquist.patch
 BuildRequires:	cmake > 3.16
 BuildRequires:	make
 BuildRequires:	desktop-file-utils
@@ -52,7 +55,7 @@ BuildRequires:	pkgconfig(libzip)
 BuildRequires:	pkgconfig(lilv-0) >= 0.24.6
 BuildRequires:	pkgconfig(lv2) >= 1.16.0
 BuildRequires:	pkgconfig(mad)
-# Not provided yet - vendored in the sources
+# No system package. The bundled copy is linked into the executable.
 #BuildRequires:	pkgconfig(nyquist)
 BuildRequires:	pkgconfig(ogg) >= 1.3.4
 BuildRequires:	pkgconfig(portaudio-2.0)
