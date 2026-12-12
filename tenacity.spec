@@ -6,7 +6,7 @@
 Summary:	An easy-to-use multi-track audio editor and recorder
 Name:	tenacity
 Version:	1.3.5
-Release:	1
+Release:	2
 License:	GPLv2+
 Group:	Sound
 Url:	https://codeberg.org/tenacityteam/tenacity
@@ -30,8 +30,8 @@ BuildRequires:	gettext-devel
 BuildRequires:	ladspa-devel
 # Cmake explicitly searches for this
 BuildRequires:	jpeg-static-devel
-BuildRequires:	%{_lib}wxu3.2-devel
-BuildRequires:	wxgtk3.2-devel
+BuildRequires:	%{_lib}wxu3.4-devel
+BuildRequires:	wxgtk3.4-devel
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(dbus-1)
 BuildRequires:	pkgconfig(expat) >= 2.2.9
